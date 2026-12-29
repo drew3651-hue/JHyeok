@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하루 동안 태양 고도, 그림자 길이, 기온의 관계</title>
+<style>
+:root{--navy:#163B67;--sky:#EAF7FF;--blue:#3289D8;--yellow:#FFC83D;--ink:#19324A;--orange:#F68A2B}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(#dff3ff,#f8fcff);color:var(--ink);font-family:Pretendard,"Noto Sans KR",Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:36px 22px 60px}.hero{background:linear-gradient(120deg,#126bb8,#46b6e8);color:#fff;border-radius:28px;padding:44px 48px;position:relative;overflow:hidden}
+.hero:after{content:"☀";position:absolute;right:38px;top:16px;font-size:130px;opacity:.35}.tag{display:inline-block;background:#ffffff2d;padding:7px 13px;border-radius:999px;font-weight:700}.hero h1{font-size:clamp(30px,4vw,48px);margin:16px 0 12px;line-height:1.25}.hero p{font-size:18px;margin:0;max-width:680px;line-height:1.7}
+section{background:#fff;margin-top:24px;border-radius:24px;padding:30px;box-shadow:0 10px 25px #2478aa18}h2{font-size:26px;margin:0 0 18px;color:var(--navy)}.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.goal{background:var(--sky);padding:20px;border-radius:16px;font-weight:700;line-height:1.55}.goal b{color:var(--blue);font-size:21px;display:block;margin-bottom:5px}
+.lab{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center}.scene{height:325px;border-radius:20px;background:linear-gradient(#83d9ff 0 66%,#7bc36a 66%);position:relative;overflow:hidden}.sun{position:absolute;width:70px;height:70px;border-radius:50%;background:#ffd347;box-shadow:0 0 0 11px #ffeb9960,0 0 38px #ffe27c;transition:.5s}.ground{position:absolute;bottom:0;width:100%;height:34%;background:#79ba61}.person{position:absolute;bottom:100px;left:45%;width:19px;height:95px;background:#294766;border-radius:12px 12px 3px 3px}.person:before{content:"";position:absolute;width:31px;height:31px;border-radius:50%;background:#ffc59e;left:-6px;top:-28px}.shadow{position:absolute;height:18px;background:#315143a8;border-radius:50%;transform-origin:left center;transition:.5s}.readout{display:grid;gap:12px}.stat{padding:17px 19px;border-radius:15px;background:#f5faff;font-size:17px}.stat strong{color:var(--orange);font-size:24px;float:right}.controls label{font-weight:800}.controls input{width:100%;accent-color:#f69b26;margin:18px 0 5px}.time{font-size:21px;font-weight:800;color:var(--navy)}
+table{border-collapse:collapse;width:100%;overflow:hidden;border-radius:14px}th,td{padding:15px;text-align:center;border-bottom:1px solid #d9e7f1}th{background:var(--navy);color:#fff}tr:last-child td{border-bottom:0}.note{margin-top:14px;padding:16px 20px;background:#fff8df;border-radius:13px;line-height:1.65}
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:18px}.question{background:#f4faff;border-radius:16px;padding:20px;font-weight:700}.question p{margin-top:0;font-size:17px}.question button{border:0;border-radius:10px;background:#fff;padding:10px 12px;margin:5px;cursor:pointer;font:inherit;box-shadow:0 1px 4px #0001}.question button:hover{background:#dcefff}.answer{min-height:24px;font-weight:800;color:#16814b;margin-top:8px}
+footer{text-align:center;color:#587087;margin-top:28px;font-size:14px}@media(max-width:760px){.hero{padding:34px 27px}.goals,.quiz,.lab{grid-template-columns:1fr}section{padding:22px}.scene{height:280px}}
+</style>
+</head>
+<body><div style="position:sticky;top:0;z-index:9999;padding:9px 16px;background:#173e35;color:white;font:600 14px system-ui"><a href="../index.html" style="color:white;text-decoration:none">← EDU LAB 홈</a></div>
+<main>
+<header class="hero"><span class="tag">6학년 과학 · 태양의 고도</span><h1>하루 동안 태양 고도,<br>그림자 길이, 기온의 관계 알아보기</h1><p>태양의 위치가 바뀌면 그림자와 기온은 어떻게 달라질까요? 관찰하고, 비교하고, 설명해 봅시다.</p></header>
+<section><h2>오늘의 배움 목표</h2><div class="goals"><div class="goal"><b>1</b>하루 동안 태양 고도의 변화를 설명하기</div><div class="goal"><b>2</b>태양 고도와 그림자 길이의 관계 알아보기</div><div class="goal"><b>3</b>태양 고도와 기온의 관계 설명하기</div></div></section>
+<section><h2>탐구 ① 태양이 높아지면?</h2><div class="lab"><div class="scene" id="scene"><div class="sun" id="sun"></div><div class="shadow" id="shadow"></div><div class="person"></div></div><div class="controls"><div class="time" id="time">오전 8시</div><input id="slider" type="range" min="8" max="17" value="8"><div class="readout"><div class="stat">태양 고도 <strong id="alt">18°</strong></div><div class="stat">그림자 길이 <strong id="length">160 cm</strong></div><div class="stat">기온 <strong id="temp">19℃</strong></div></div><p class="note">슬라이더를 움직여 보세요. 태양이 가장 높은 때는 정오 무렵이고, 그림자는 가장 짧습니다.</p></div></div></section>
+<section><h2>관찰 결과 정리하기</h2><table><thead><tr><th>시간</th><th>태양 고도</th><th>그림자 길이</th><th>기온</th></tr></thead><tbody><tr><td>오전</td><td>낮음 → 높아짐</td><td>김 → 짧아짐</td><td>낮음 → 높아짐</td></tr><tr><td>정오 무렵</td><td><b>가장 높음</b></td><td><b>가장 짧음</b></td><td>계속 높아짐</td></tr><tr><td>오후</td><td>높음 → 낮아짐</td><td>짧음 → 길어짐</td><td>늦은 오후에 낮아짐</td></tr></tbody></table><p class="note">기온은 태양 고도가 가장 높은 정오보다 조금 뒤에 가장 높을 수 있어요. 땅과 공기가 데워지는 데 시간이 걸리기 때문입니다.</p></section>
+<section><h2>생각 확인 퀴즈</h2><div class="quiz"><div class="question"><p>1. 그림자가 가장 짧을 때는 언제일까요?</p><button onclick="check(this,false)">해가 뜰 때</button><button onclick="check(this,true)">정오 무렵</button><button onclick="check(this,false)">해가 질 때</button><div class="answer"></div></div><div class="question"><p>2. 태양 고도가 낮아지면 그림자 길이는 어떻게 될까요?</p><button onclick="check(this,false)">짧아진다</button><button onclick="check(this,true)">길어진다</button><button onclick="check(this,false)">변하지 않는다</button><div class="answer"></div></div></div></section>
+<footer>관찰한 사실을 바탕으로 “태양 고도가 높을수록 ……” 문장을 완성해 보세요.</footer>
+</main>
+<script>
+const s=document.getElementById('slider'), sun=document.getElementById('sun'), shadow=document.getElementById('shadow');
+const time=document.getElementById('time'),alt=document.getElementById('alt'),length=document.getElementById('length'),temp=document.getElementById('temp');
+function update(){
+  const h=+s.value;
+  const progress=Math.max(0,1-Math.abs(h-12.5)/4.5);
+  const sunX=6+progress*76;
+  const sunY=196-progress*142;
+  const altitude=Math.round(18+progress*62);
+  const shadowCm=Math.round(160-progress*132);
+  const temperature=Math.round(19+progress*10+(h>=14?1:0));
+  sun.style.left=sunX+'%'; sun.style.top=sunY+'px';
+  shadow.style.left='47%'; shadow.style.bottom='104px';
+  shadow.style.width=(28+shadowCm*.95)+'px';
+  shadow.style.transform='rotate('+(h<12.5?8:-8)+'deg)';
+  time.textContent=(h<12?'오전 ':h===12?'정오 ':'오후 ')+(h===12?'12시':(h>12?h-12:h)+'시');
+  alt.textContent=altitude+'°';
+  length.textContent=shadowCm+' cm';
+  temp.textContent=temperature+'℃';
+}
+s.addEventListener('input',update); update();
+function check(btn,ok){btn.parentElement.querySelector('.answer').textContent=ok?'정답! 이유도 설명해 볼까요?':'다시 생각해 보세요.'}
+</script>
+</body>
+</html>
