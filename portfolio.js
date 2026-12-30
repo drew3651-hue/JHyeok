@@ -18,20 +18,24 @@ function studentFilters(){
  for(const cat of cats){const btn=make("button","",cat==="all"?"전체":cat);btn.type="button";btn.dataset.filter=cat;btn.setAttribute("aria-pressed",String(active===cat));filters.append(btn);}
 }
 function render(){
- const usable=student?projects.filter(p=>p.section==="learning"):projects;
+ const usable=student?projects.filter(p=>p.section==="learning"):projects.filter(p=>p.section!=="personal");
  const q=search.value.trim().toLocaleLowerCase(),visible=usable.filter(p=>(active==="all"||(student?p.cat:p.section)===active)&&[p.title,p.cat,p.mode,p.desc,sectionNames[p.section]].join(" ").toLocaleLowerCase().includes(q));
  $("results").textContent=visible.length+"개 프로젝트";$("empty").hidden=visible.length!==0;
- if($("stat-total")){$("stat-total").textContent=projects.length;$("stat-learning").textContent=projects.filter(p=>p.section==="learning").length;$("stat-personal").textContent=projects.filter(p=>p.section==="personal").length;}
+ if($("stat-total"))$("stat-total").textContent=projects.length;
+ if($("stat-learning"))$("stat-learning").textContent=projects.filter(p=>p.section==="learning").length;
+ if($("stat-personal"))$("stat-personal").textContent=projects.filter(p=>p.section==="personal").length;
  grid.replaceChildren();
- for(const p of visible){
+ for(const p of visible)grid.append(renderCard(p));
+ if($("personal-grid")){const personal=projects.filter(p=>p.section==="personal");$("personal-grid").replaceChildren(...personal.map(renderCard));$("personal-empty").hidden=personal.length!==0;}
+}
+function renderCard(p){
   const card=make("article","card"),top=make("div","card-top"),symbol=make("div","symbol "+(p.tone||"blue"),p.symbol||"＋");symbol.setAttribute("aria-hidden","true");
   const meta=make("div","card-meta");meta.append(make("div","cat",p.cat),make("span","mode",p.mode));top.append(symbol,meta);
   const foot=make("div","card-footer");foot.append(make("span","hosting",p.hosting||"웹 프로그램"));
   if(!student&&p.date)foot.append(make("span","date",(p.dateKind==="code"?"코드 ":"")+p.date.replaceAll("-",".")));
   if(!student&&p.source)foot.append(anchor("소스 ↗",p.source,"source",p.title+" 소스코드"));
   if(p.url)foot.append(anchor(p.id==="kahoot-guide"?"가이드 보기 ↗":"실행하기 ↗",p.url,"launch",p.title+(p.id==="kahoot-guide"?" 가이드 보기":" 실행하기")));else foot.append(make("span","unavailable launch","공개 주소 미확인"));
-  card.append(top,make("h3","",p.title),make("p","",p.desc),foot);grid.append(card);
- }
+  card.append(top,make("h3","",p.title),make("p","",p.desc),foot);return card;
 }
 filters.addEventListener("click",event=>{const b=event.target.closest("button[data-filter]");if(b)setFilter(b.dataset.filter);});
 search.addEventListener("input",render);
@@ -49,3 +53,4 @@ async function update(force=false){
 }
 if($("sync-now"))$("sync-now").addEventListener("click",()=>update(true));
 studentFilters();render();update();
+

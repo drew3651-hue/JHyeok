@@ -1,7 +1,7 @@
 /* EDU LAB — public, opt-in project registry. No tokens or private data. */
 (function(root){
 "use strict";
-const OWNER="drew3651-hue", OWNER_ID=374923499, HUB_ID=1516262648, CACHE="edulab-catalog-v3";
+const OWNER="drew3651-hue", OWNER_ID=374923499, HUB_ID=1516262648, CACHE="edulab-catalog-v4";
 const BASE=[
  {id:"kahoot-guide",title:"ChatGPT × Kahoot! 수업 퀴즈 제작",section:"research",cat:"AI·디지털",mode:"교사 활용 가이드 · 실천 사례",symbol:"K!",tone:"violet",desc:"교사의 수업 목표를 바탕으로 퀴즈를 설계하고, AI 초안의 문항과 정답을 검토하는 제작 과정. 실제 수학 퀴즈 사례와 재사용 가능한 프롬프트를 정리했습니다.",url:"kahoot.html",hosting:"교사 활용자료",date:"2026-12-30"},
  {id:"tori-liar",title:"토리의 라이어게임",section:"learning",cat:"학급 활동",mode:"실시간 협동 게임",symbol:"말",tone:"mint",desc:"친구들의 설명을 듣고 다른 제시어를 받은 라이어를 찾아내는 말하기·추론 활동.",url:"https://tori-liar-game.workspace-876039.chatgpt.site",hosting:"외부 사이트",date:"2026-12-29"},
@@ -93,3 +93,4 @@ const api={base:BASE,merge,loadRemote,sync,cached,typicalPages,validHomepage};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;
 else root.EDULAB=api;
 })(typeof window!=="undefined"?window:globalThis);
+
