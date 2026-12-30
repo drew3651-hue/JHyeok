@@ -1,15 +1,10 @@
 /* EDU LAB — public, opt-in project registry. No tokens or private data. */
 (function(root){
 "use strict";
-const OWNER="drew3651-hue", OWNER_ID=374923499, HUB_ID=1516262648, CACHE="edulab-catalog-v2";
+const OWNER="drew3651-hue", OWNER_ID=374923499, HUB_ID=1516262648, CACHE="edulab-catalog-v3";
 const BASE=[
+ {id:"kahoot-guide",title:"ChatGPT × Kahoot! 수업 퀴즈 제작",section:"research",cat:"AI·디지털",mode:"교사 활용 가이드 · 실천 사례",symbol:"K!",tone:"violet",desc:"교사의 수업 목표를 바탕으로 퀴즈를 설계하고, AI 초안의 문항과 정답을 검토하는 제작 과정. 실제 수학 퀴즈 사례와 재사용 가능한 프롬프트를 정리했습니다.",url:"kahoot.html",hosting:"교사 활용자료",date:"2026-12-30"},
  {id:"tori-liar",title:"토리의 라이어게임",section:"learning",cat:"학급 활동",mode:"실시간 협동 게임",symbol:"말",tone:"mint",desc:"친구들의 설명을 듣고 다른 제시어를 받은 라이어를 찾아내는 말하기·추론 활동.",url:"https://tori-liar-game.workspace-876039.chatgpt.site",hosting:"외부 사이트",date:"2026-12-29"},
- {id:"social-detectives",title:"사회 수사대: 한 명의 비밀",section:"learning",cat:"사회",mode:"실시간 교과 게임",symbol:"探",tone:"blue",desc:"6학년 2학기 사회 개념을 설명하고 서로 다른 제시어를 추리하며 복습하는 게임.",url:"https://social-detectives-6-2.workspace-876039.chatgpt.site",hosting:"외부 사이트",date:"2026-12-29"},
- {id:"chicken-market",title:"우리 반 치킨시장",section:"learning",cat:"사회",mode:"경제 시뮬레이션",symbol:"₩",tone:"amber",desc:"8만 원 예산과 다양한 소비 항목을 활용하여 합리적인 소비·저축 계획을 세우는 활동.",url:"apps/chicken-market.html",hosting:"GitHub Pages",date:"2026-12-29"},
- {id:"ai-detective",title:"AI 탐정단: 용의자 데이터 탐색",section:"learning",cat:"AI·디지털",mode:"데이터 탐구",symbol:"AI",tone:"violet",desc:"용의자들의 단서, 알리바이, 데이터를 비교하며 논리적으로 추론하는 탐구 활동.",url:"https://ai-detective-suspects.workspace-876039.chatgpt.site",hosting:"외부 사이트",date:"2026-12-29"},
- {id:"sun-altitude",title:"태양 고도와 그림자, 기온",section:"learning",cat:"과학",mode:"과학 시뮬레이션",symbol:"☀",tone:"amber",desc:"하루 동안 태양의 고도와 그림자 길이, 기온의 관계를 시각적으로 탐구하는 수업 자료.",url:"apps/sun-altitude.html",hosting:"GitHub Pages",date:"2026-12-29"},
- {id:"mountain-assign",title:"세계 산지 랜덤 배정기",section:"learning",cat:"사회",mode:"교사 도구",symbol:"山",tone:"mint",desc:"학생마다 세계의 산지를 골고루 배정하여 개별 탐구 과제를 준비하는 도구.",url:"apps/mountain-assign.html",hosting:"GitHub Pages",date:"2026-12-29"},
- {id:"terrain-assign",title:"세계 지형 랜덤 배정기",section:"learning",cat:"사회",mode:"교사 도구",symbol:"地",tone:"stone",desc:"5~50명의 학생에게 세계의 서로 다른 지형 두 곳을 무작위로 배정하는 도구.",url:"apps/terrain-assign.html",hosting:"GitHub Pages",date:"2026-12-29"},
  {id:"zhouyi-study",repoId:1517645228,title:"易 · 변화의 서재",section:"personal",cat:"인문학",mode:"주역 64괘 학습",symbol:"易",tone:"ink",desc:"주역 64괘의 원문과 해석, 상괘·하괘의 구조를 탐색하며 오래 공부할 수 있는 개인 학습 아카이브.",url:"https://drew3651-hue.github.io/zhouyi-study/",source:"https://github.com/drew3651-hue/zhouyi-study",hosting:"GitHub Pages",date:"2026-12-30"}
 ];
 function httpsUrl(value){
@@ -25,7 +20,9 @@ function typicalPages(repo){
  return "https://"+login.toLowerCase()+".github.io/"+(name.toLowerCase()===login.toLowerCase()+".github.io"?"":encodeURIComponent(name)+"/");
 }
 function dateOnly(value){return /^\d{4}-\d{2}-\d{2}/.test(value||"")?value.slice(0,10):null;}
-function eligible(repo){return ownerMatches(repo)&&Number(repo.id)!==HUB_ID&&((repo.topics||[]).includes("edu-lab")||BASE.some(p=>p.repoId===Number(repo.id)));}
+const EXCLUDED=new Set(["social-detectives","social-detectives-6-2","chicken-market","ai-detective","ai-detective-suspects","sun-altitude","mountain-assign","terrain-assign"]);
+function excludedRepo(repo){const name=String(repo.name||"").toLowerCase();return EXCLUDED.has(name)||Array.from(EXCLUDED).some(slug=>String(repo.homepage||"").toLowerCase().includes("/"+slug+"/")||String(repo.homepage||"").toLowerCase().includes("://"+slug+"."));}
+function eligible(repo){return ownerMatches(repo)&&!excludedRepo(repo)&&Number(repo.id)!==HUB_ID&&((repo.topics||[]).includes("edu-lab")||BASE.some(p=>p.repoId===Number(repo.id)));}
 function merge(repos,pages={}){
  const published=repos.filter(eligible);
  const known=new Map(published.map(r=>[Number(r.id),r]));

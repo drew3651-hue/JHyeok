@@ -29,7 +29,7 @@ function render(){
   const foot=make("div","card-footer");foot.append(make("span","hosting",p.hosting||"웹 프로그램"));
   if(!student&&p.date)foot.append(make("span","date",(p.dateKind==="code"?"코드 ":"")+p.date.replaceAll("-",".")));
   if(!student&&p.source)foot.append(anchor("소스 ↗",p.source,"source",p.title+" 소스코드"));
-  if(p.url)foot.append(anchor("실행하기 ↗",p.url,"launch",p.title+" 실행하기"));else foot.append(make("span","unavailable launch","공개 주소 미확인"));
+  if(p.url)foot.append(anchor(p.id==="kahoot-guide"?"가이드 보기 ↗":"실행하기 ↗",p.url,"launch",p.title+(p.id==="kahoot-guide"?" 가이드 보기":" 실행하기")));else foot.append(make("span","unavailable launch","공개 주소 미확인"));
   card.append(top,make("h3","",p.title),make("p","",p.desc),foot);grid.append(card);
  }
 }
